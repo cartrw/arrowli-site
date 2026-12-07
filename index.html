@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARROWLi</title>
+<meta name="claude:search" content="Official-style website for ARROWLi, a Twitch streamer who plays every game with a bow and shoots archery in real life. It has a home page with clips and a weekly stream schedule with a timezone picker, a media kit with Twitch statistics, a merch shop preview, community links and a sponsorship contact form. Dark forest-green gaming streamer site with condensed display headlines.">
+<meta name="description" content="Bow in every game. Archery IRL. ARROWLi streams World of Warcraft and more on Twitch, bow only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a streamer's home base — confident, dark, a little mythic; short lines, no hype.
+   IDEA: a ranger's camp at night — green fletching glowing in a dark forest.
+   PICTURE: the hero arrow art from the brand, with drifting green embers.
+   COLOUR and TYPE: near-black forest ground, Twitch-ready emerald #2ebd79; Bebas Neue display, Inter body, Cormorant small caps for the wordmark.
+   LAYOUT: sticky top bar, full-bleed hero band, then ruled sections at 1070px, footer with site and follow columns. */
+:root{color-scheme:dark;--bg:#0a0e0d;--bg2:#0d1311;--panel:#0f1614;--line:#1b2420;--line2:#26322d;--ink:#e9efea;--mut:#9aa7a0;--dim:#6c7a73;--g:#2ebd79;--g2:#3fd38c;--gdk:#0b2a1c;--w:1070px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 max(4vw,18px)}
+h1,h2,h3{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.005em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,8.4vw,92px)}
+h2{font-size:clamp(38px,5vw,48px)}
+h3{font-size:30px}
+.lede{color:var(--mut);font-size:17px;max-width:62ch;margin:18px 0 0}
+.eyebrow{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--g);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 20px;border:1px solid var(--g);background:var(--g);color:#06170f;font:600 13px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--g2);border-color:var(--g2)}
+.btn.ghost{background:rgba(6,10,9,.35);color:var(--ink);border-color:#3a4540}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn svg{width:12px;height:12px}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(9,12,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:12px;font:500 17px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.42em;text-transform:uppercase}
+.logo svg{width:22px;height:22px;flex:none}
+.nav{display:flex;gap:4px;margin:0 auto}
+.nav a{padding:10px 14px;color:var(--mut);font-size:15px;white-space:nowrap}
+.nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
+.top .btn{min-height:34px;padding:0 16px}
+
+/* views */
+[data-view]{display:none}
+[data-view].on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-view].on{animation:none}}
+.band{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+.pagehead{padding:clamp(48px,7vw,80px) 0 clamp(48px,7vw,72px);border-bottom:1px solid var(--line)}
+.secthead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.secthead p{color:var(--mut);margin:14px 0 0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#0a1a12;isolation:isolate;display:flex;align-items:center;min-height:clamp(440px,42vw,560px)}
+.hero .art{position:absolute;inset:0;pointer-events:none}
+.hero .art .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:0% 50%;transform:scaleX(-1);z-index:0}
+.hero .art::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(6,14,10,.6) 0%,rgba(6,14,10,.25) 45%,transparent 65%),linear-gradient(0deg,rgba(8,12,10,.55),transparent 30%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:56px}
+.hero .copy{width:min(560px,52%)}
+.hero .embers{z-index:2}
+@media (max-width:900px){.hero .copy{width:58%}}
+@media (max-width:600px){.hero{align-items:flex-end;min-height:560px}.hero .art .bg{object-position:12% 50%}.hero .art::after{background:linear-gradient(0deg,rgba(6,14,10,.92) 15%,rgba(6,14,10,.2) 70%)}.hero .copy{width:auto}}
+.embers{position:absolute;inset:0;pointer-events:none}
+.embers i{position:absolute;width:6px;height:3px;border-radius:50%;background:#5df0a5;box-shadow:0 0 8px 2px rgba(80,240,160,.55);opacity:0;animation:drift linear infinite}
+@keyframes drift{0%{opacity:0;transform:translate(0,0) rotate(-20deg)}15%{opacity:.8}85%{opacity:.6}100%{opacity:0;transform:translate(-60px,-140px) rotate(-35deg)}}
+@media (prefers-reduced-motion:reduce){.embers{display:none}}
+.hero .wrap{position:relative;width:100%}
+.hero h1{text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hero h1 span{display:block;color:var(--g)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+
+.status{background:var(--bg2);border-bottom:1px solid var(--line)}
+.status .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:44px;padding-block:8px}
+.status p{margin:0;color:var(--mut);font-size:15px;display:flex;align-items:center;gap:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7d8983;flex:none}
+.dot.live{background:#ff4d5e;box-shadow:0 0 0 0 rgba(255,77,94,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 9px rgba(255,77,94,0)}}
+.tlink{display:inline-flex;align-items:center;gap:10px;color:var(--g);font-size:13px;letter-spacing:.24em;text-transform:uppercase;min-height:44px}
+.tlink svg{width:13px;height:13px}
+
+/* clips */
+.cliplay{display:flex;flex-direction:column;align-items:center}
+.cliphead{display:inline-block;text-align:left;margin-bottom:40px}
+.cliphead h2{font-size:clamp(40px,5vw,56px)}
+.cliphead p{color:var(--mut);font-size:16px;margin:12px 0 0}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:800px}
+.cliplay .more{margin-top:40px}
+.cliplay .more:hover{border-color:var(--g);color:var(--g)}
+.shatter{position:fixed;pointer-events:none;z-index:60;overflow:visible}
+.shatter svg{position:absolute;overflow:visible}
+.clip .th{position:relative;display:block;aspect-ratio:9/16;border:1px solid var(--line2);overflow:hidden;background:var(--panel)}
+.clip .th img,.clip .th video,.clip .th iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.clip .th img{transition:transform .5s}
+.clip:hover .th img{transform:scale(1.04)}
+.clip .th::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(5,9,7,.92));pointer-events:none}
+.clip .th video{z-index:1;pointer-events:none}
+.clip .th iframe{z-index:4}
+.clip .meta{position:absolute;left:16px;right:60px;bottom:16px;z-index:2}
+.clip .meta b{display:block;font-weight:500;font-size:16px;line-height:1.3;margin-top:8px;color:#fff}
+.glabel{display:block;font:600 13px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;color:var(--g);text-transform:uppercase}
+.clip .cap{color:var(--mut);font-size:14px;margin:12px 0 0}
+.play{position:absolute;right:14px;bottom:16px;width:38px;height:38px;border-radius:50%;background:var(--g);display:grid;place-items:center;z-index:3;transition:transform .2s}
+.play svg{width:13px;height:13px;margin-left:2px}
+.play svg path{stroke:#06170f;fill:#06170f}
+.clip:hover .play{transform:scale(1.1)}
+@media (max-width:600px){.clips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1*max(4vw,18px));padding-right:max(4vw,18px)}.clips::-webkit-scrollbar{display:none}.clip{flex:0 0 64%;scroll-snap-align:start}}
+
+/* schedule */
+.tz{display:flex;align-items:center;gap:12px}
+.tz label{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+select,input,textarea{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:#090d0c;border:1px solid var(--line2);border-radius:0;min-height:48px;padding:10px 16px;width:100%}
+select{appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23cfd8d2' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.tz select{width:auto;min-width:190px}
+input::placeholder,textarea::placeholder{color:#5f6c66}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.sched li{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line2)}
+.sched .day{font:600 15px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;color:var(--g);text-transform:uppercase}
+.sched .what b{display:block;font-weight:500}
+.sched .what small{color:var(--mut);font-size:14px}
+.sched .when{color:var(--mut);font-size:15px;white-space:nowrap;text-align:right}
+.sched li.next .when{color:var(--g)}
+
+/* signup */
+.signup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--panel);border:1px solid var(--line2);padding:clamp(28px,4vw,52px)}
+.signup p{color:var(--mut);margin:14px 0 0;max-width:46ch}
+.signup form{display:flex;gap:10px}
+.signup .btn{flex:none}
+.note{font-size:14px;color:var(--g);margin:10px 0 0;min-height:1.4em}
+
+/* media kit */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+.stat{padding:28px 26px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.stat .n{font:400 clamp(44px,5.4vw,60px)/1 "Bebas Neue",Impact,sans-serif;color:var(--ink);white-space:nowrap}
+.stat .n em{font-style:normal;color:var(--g)}
+.stat .k{color:var(--mut);font-size:15px;margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:64px}
+.kv{list-style:none;margin:20px 0 0;padding:0}
+.kv li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.kv li span:first-child{color:var(--mut)}
+.kv li span:last-child{text-align:right}
+.bar{height:6px;background:var(--line);margin-top:8px}
+.bar i{display:block;height:100%;background:var(--g)}
+.src{color:var(--dim);font-size:14px;margin-top:28px}
+.src a{color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+
+/* shop */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.prod .ph{position:relative;aspect-ratio:1/0.97;border:1px solid var(--line2);overflow:hidden;background:#2a2d2c}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:12px;top:12px;background:#121614;color:var(--g);font-size:12px;letter-spacing:.24em;text-transform:uppercase;padding:9px 12px}
+.prod b{display:block;font-weight:500;margin-top:16px}
+.prod small{color:var(--mut);font-size:14px}
+
+/* community */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.card{background:var(--panel);border:1px solid var(--line2);padding:clamp(26px,3.4vw,40px)}
+.card p{color:var(--mut);margin:18px 0 28px}
+.links{list-style:none;margin:28px 0 0;padding:0}
+.links a,.links span.off{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line2)}
+.links li:last-child a{border-bottom:0}
+.links a:hover{color:var(--g)}
+.links svg{width:12px;height:12px}
+.off{color:var(--dim)}
+.off small{font-size:13px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0}
+.contact form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;padding-right:56px;border-right:1px solid var(--line2)}
+.contact .full{grid-column:1/-1}
+.field label{display:block;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+textarea{min-height:150px;resize:vertical}
+.aside{padding-left:50px}
+.aside .mail{font-size:21px;margin:6px 0 24px;display:inline-block;word-break:break-all}
+.aside p{color:var(--mut)}
+
+/* footer */
+footer{padding-top:64px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:56px}
+.foot .logo{font-size:18px}
+.foot p{color:var(--mut);margin:16px 0 0}
+.cols{display:flex;gap:56px}
+.cols h4{margin:0 0 14px;font:500 13px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.cols a,.cols span{display:block;padding:5px 0}
+.cols a:hover{color:var(--g)}
+.legal{border-top:1px solid var(--line)}
+.legal .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px;font-size:14px;color:var(--mut)}
+
+@media (max-width:900px){
+  .top .wrap{flex-wrap:wrap;height:auto;padding-block:12px;gap:8px 16px}
+  .nav{order:3;width:100%;margin:0 -14px;overflow-x:auto;scrollbar-width:none}
+  .top .btn{margin-left:auto}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts,.two,.signup{grid-template-columns:minmax(0,1fr);gap:32px}
+  .contact{grid-template-columns:minmax(0,1fr)}
+  .contact form{padding-right:0;border-right:0}
+  .aside{padding:40px 0 0;margin-top:40px;border-top:1px solid var(--line2)}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .sched li{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .sched .day{grid-column:1/-1}
+  .grid3,.stats{grid-template-columns:minmax(0,1fr)}
+  .contact form{grid-template-columns:minmax(0,1fr)}
+  .signup form{flex-direction:column}
+  .tz{width:100%}.tz select{flex:1}
+  .cols{gap:40px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="ARROWLi home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2ebd79" stroke-width="1.6"><circle cx="12" cy="12" r="10.2"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.6" fill="#2ebd79"/></svg>
+      Arrowli
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#media-kit">Media Kit</a>
+      <a href="#shop">Shop</a>
+      <a href="#community">Community</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" data-link="twitch" href="https://www.twitch.tv/arrowli">Watch live</a>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+  <div class="hero">
+    <div class="art" aria-hidden="true">
+      <img class="bg" src="assets/hero-arrows.jpg" alt="">
+      <div class="embers" id="embers"></div>
+    </div>
+    <div class="wrap"><div class="copy">
+      <h1>Bow in every game.<span>Archery IRL.</span></h1>
+      <div class="ctas">
+        <a class="btn" data-link="twitch" href="https://www.twitch.tv/arrowli">Watch live <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+        <button class="btn ghost" type="button" id="toSched">Weekly schedule</button>
+      </div>
+    </div></div>
+  </div>
+  <div class="status">
+    <div class="wrap">
+      <p><span class="dot" id="sdot"></span><span id="stext">Offline · Next stream Mon, 8:00 PM EST · Bow-only run</span></p>
+      <a class="tlink" data-link="twitch" href="https://www.twitch.tv/arrowli">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="1.6"/><path d="M5 5a4.2 4.2 0 000 6M11 5a4.2 4.2 0 010 6M3 3a7 7 0 000 10M13 3a7 7 0 010 10"/></svg>
+        Twitch channel <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="cliplay">
+        <div class="cliphead">
+          <h2>Same weapon. Different worlds.</h2>
+          <p>Three clips, one constant.</p>
+        </div>
+        <div class="clips" id="clips"></div>
+        <button type="button" class="btn ghost more" data-url="https://www.youtube.com/channel/UCGLIz-9CMtog2vQnJwajGhw">Watch more on YouTube <svg class="ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="schedule">
+    <div class="wrap">
+      <div class="secthead">
+        <div><h2>Weekly schedule</h2><p>Times shown in your timezone.</p></div>
+        <div class="tz"><label for="tz">Timezone</label><select id="tz"></select></div>
+      </div>
+      <ul class="sched" id="sched"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA KIT -->
+<section data-view="media-kit">
+  <div class="pagehead"><div class="wrap">
+    <p class="eyebrow">Media kit</p>
+    <h1>46K followers. Bow only.</h1>
+    <p class="lede">A Twitch Partner since the early days, streaming six days a week. World of Warcraft at the core, a new bow-only game every Friday, and real archery on the range every Saturday.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n">46,051</div><div class="k">Twitch followers</div></div>
+      <div class="stat"><div class="n">245</div><div class="k">Average live viewers</div></div>
+      <div class="stat"><div class="n">12,373</div><div class="k">Peak live viewers</div></div>
+      <div class="stat"><div class="n">1.92<em>M</em></div><div class="k">Hours watched</div></div>
+      <div class="stat"><div class="n">7,826</div><div class="k">Hours streamed</div></div>
+      <div class="stat"><div class="n">#6,228</div><div class="k">Twitch rank · top 0.09%</div></div>
+    </div>
+    <div class="facts">
+      <div>
+        <h3>Channel at a glance</h3>
+        <ul class="kv">
+          <li><span>Status</span><span>Twitch Partner</span></li>
+          <li><span>On Twitch since</span><span>December 2014</span></li>
+          <li><span>English-language rank</span><span>#2,717</span></li>
+          <li><span>Days live</span><span>1,626</span></li>
+          <li><span>Games streamed</span><span>61</span></li>
+          <li><span>New followers per stream</span><span>32</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>A typical week</h3>
+        <ul class="kv">
+          <li><span>Active days per week</span><span>6 of 7</span></li>
+          <li style="display:block"><span>Hours live per day</span><span style="float:right">5 hrs</span><div class="bar"><i style="width:62.5%"></i></div></li>
+          <li><span>Hours watched per day</span><span>1,180</span></li>
+          <li><span>Followers per hour live</span><span>5.9</span></li>
+          <li><span>Core game</span><span>World of Warcraft</span></li>
+          <li><span>IRL content</span><span>Weekly range sessions</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="src">Twitch figures are lifetime totals from <a href="https://twitchtracker.com/arrowli/statistics">TwitchTracker</a>, as of 7 December 2026.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="secthead"><div><h2>Ways to work together</h2><p>Every placement is read live, in character, by someone holding a bow.</p></div></div>
+    <ul class="sched" id="deliv"></ul>
+    <div style="margin-top:36px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" href="#contact">Start a campaign</a>
+      <a class="btn ghost" data-link="youtube" href="https://www.youtube.com/channel/UCGLIz-9CMtog2vQnJwajGhw">YouTube channel</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- SHOP -->
+<section data-view="shop">
+  <div class="pagehead"><div class="wrap">
+    <p class="eyebrow">Merch</p>
+    <h1>The first drop</h1>
+    <p class="lede">Small batch, printed once. Tee, hoodie and a range desk mat — join the list and you get the link before it goes public.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="grid3" id="merch"></div>
+  </div></div>
+</section>
+
+<!-- COMMUNITY -->
+<section data-view="community">
+  <div class="pagehead"><div class="wrap">
+    <p class="eyebrow">Community</p>
+    <h1>Where everyone hangs out</h1>
+    <p class="lede">The Discord is where runs get planned and clips get argued about. Socials are below if you'd rather lurk.</p>
+  </div></div>
+  <div class="band"><div class="wrap two">
+    <div class="card">
+      <h3>Discord</h3>
+      <p>Bow-only challenges, stream pings, and the range thread where I post practice ends. Free to join.</p>
+      <a class="btn" data-link="discord" href="#">Join the server <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+    </div>
+    <div class="card">
+      <h3>Socials</h3>
+      <ul class="links" id="socials"></ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section data-view="contact">
+  <div class="pagehead"><div class="wrap">
+    <p class="eyebrow">Business</p>
+    <h1>Work with me</h1>
+    <p class="lede">Sponsorships, integrations and collaborations. Tell me the campaign and I'll come back within two business days.</p>
+  </div></div>
+  <div class="band"><div class="wrap contact">
+    <form id="biz" novalidate>
+      <div class="field"><label for="brand">Brand / agency</label><input id="brand" placeholder="Company name" required autocomplete="organization"></div>
+      <div class="field"><label for="bemail">Work email</label><input id="bemail" type="email" placeholder="you@company.com" required autocomplete="email"></div>
+      <div class="field"><label for="timeline">Campaign timeline</label><select id="timeline"><option>Under 1 month</option><option selected>1–3 months</option><option>3–6 months</option><option>6+ months</option></select></div>
+      <div class="field"><label for="budget">Budget range</label><select id="budget"><option>Under $1k</option><option selected>$1k – $3k</option><option>$3k – $10k</option><option>$10k+</option></select></div>
+      <div class="field full"><label for="deliverable">Deliverable</label><select id="deliverable"><option>Sponsored stream segment</option><option>Bow-only game integration</option><option>IRL archery product feature</option><option>YouTube video integration</option><option>Social posts</option><option>Something else</option></select></div>
+      <div class="field full"><label for="details">Campaign details</label><textarea id="details" placeholder="What you're launching, the audience you want, and anything else I should know."></textarea></div>
+      <div class="full"><button class="btn" type="submit">Send inquiry</button><p class="note" id="bizNote" role="status"></p></div>
+    </form>
+    <aside class="aside">
+      <p class="eyebrow" style="color:var(--mut)">Prefer email</p>
+      <a class="mail" href="mailto:business@arrowli.gg">business@arrowli.gg</a>
+      <p>Agencies: ask for the one-pager and I'll send the PDF with audience breakdowns and past results.</p>
+      <p>Fan mail and stream questions are better in Discord — the invite is on the <a href="#community" style="color:var(--g)">community page</a>.</p>
+    </aside>
+  </div></div>
+</section>
+
+<!-- shared signup (home + shop) -->
+<div class="band" id="signupBand">
+  <div class="wrap">
+    <div class="signup">
+      <div><h2 style="font-size:clamp(34px,4vw,44px)">Get the drop first</h2><p>One email a month: early merch access, stream recaps and sub-only perks. Nothing else.</p></div>
+      <div>
+        <form id="drop" novalidate><input id="demail" type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required><button class="btn" type="submit">Sign up</button></form>
+        <p class="note" id="dropNote" role="status"></p>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><div class="logo">Arrowli</div><p>Bow in every game. Archery IRL.</p></div>
+    <div class="cols">
+      <div><h4>Site</h4><a href="#home">Home</a><a href="#media-kit">Media Kit</a><a href="#shop">Shop</a><a href="#community">Community</a><a href="#contact">Contact</a></div>
+      <div><h4>Follow</h4><div id="footSocials"></div></div>
+    </div>
+  </div>
+  <div class="legal"><div class="wrap"><span>© <span id="yr">2026</span> ARROWLi</span><a href="mailto:business@arrowli.gg">business@arrowli.gg</a></div></div>
+</footer>
+
+<script>
+{
+// ---- Edit these: social links (leave "" until the account URL is known) ----
+const LINKS = {
+  twitch:   "https://www.twitch.tv/arrowli",
+  youtube:  "https://www.youtube.com/channel/UCGLIz-9CMtog2vQnJwajGhw",
+  kick:     "https://kick.com/arrowli",
+  x:        "https://x.com/TheARROWli",
+  instagram:"https://www.instagram.com/thearrowli/",
+  discord:  "https://discord.gg/TcH6PBPekU"
+};
+const VODS = "https://www.twitch.tv/arrowli/videos";
+// Optional: a newsletter endpoint (Mailchimp, ConvertKit, Shopify form URL…). Empty = email fallback.
+const SIGNUP_ENDPOINT = "";
+const BIZ = "business@arrowli.gg";
+
+// Schedule, in New York time (24h)
+const SCHEDULE = [
+  {d:1, t:"20:00", title:"Bow-only run",     sub:"World of Warcraft", hrs:5},
+  {d:3, t:"20:00", title:"Midweek raid",     sub:"World of Warcraft", hrs:5},
+  {d:5, t:"20:00", title:"New game, bow only", sub:"Viewer voted",    hrs:5},
+  {d:6, t:"14:00", title:"Archery IRL",      sub:"Range session",     hrs:3}
+];
+const CLIPS = [
+  // embed: {type:"twitch", id:"<clip slug from clips.twitch.tv/...>"} or {type:"youtube", id:"<video id>"} — plays on the page.
+  // preview: path to a short silent MP4 (e.g. "assets/clip-1.mp4") that loops on hover. Leave "" if none.
+  {img:"assets/clip-overwatch.jpg", label:"Overwatch", title:"Top 500 push, bow only", cap:"A 10-player kill streak, with nothing but a bow.", embed:{type:"youtube", id:"SyVR6hSOt44"}, preview:""},
+  {img:"assets/clip-bdo.jpg", label:"Black Desert", title:"1v1 is peak in this game", cap:"A bow-only duel in Black Desert Online.", embed:{type:"youtube", id:"y4o5Rz6D74A"}, preview:""},
+  {img:"assets/clip-irl.jpg", label:"IRL", title:"2 balloons. 40 yards.", cap:"Two balloons at 40 yards, shot as the IRL orc hunter.", embed:{type:"youtube", id:"2nICfIdEIPs"}, preview:""}
+];
+const MERCH = [
+  {img:"assets/merch-tee.jpg", name:"Fletching tee", sub:"Forest green · embroidered bow mark"},
+  {img:"assets/merch-hoodie.jpg", name:"Ranger hoodie", sub:"Black heavyweight · green bow mark"},
+  {img:"assets/merch-deskmat.jpg", name:"Range desk mat", sub:"Extended size · chevron fletch print"}
+];
+const DELIV = [
+  ["Live", "Sponsored stream segment", "A read and live demo during a scheduled stream", "60–90s"],
+  ["Live", "Bow-only game integration", "A full stream in your game, bow only, start to finish", "Full stream"],
+  ["IRL", "Archery product feature", "Your gear used on camera during a range session", "Sat stream"],
+  ["VOD", "YouTube integration", "A placement in an edited highlight video", "Evergreen"],
+  ["Social", "Clips and posts", "Short-form cuts across the channel's socials", "Bundle"]
+];
+const TZS = [
+  ["America/New_York","New York (ET)"],["America/Chicago","Chicago (CT)"],["America/Denver","Denver (MT)"],
+  ["America/Los_Angeles","Los Angeles (PT)"],["Europe/London","London (UK)"],["Europe/Berlin","Berlin (CET)"],
+  ["Australia/Sydney","Sydney (AET)"]
+];
+const ext = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"/></svg>';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---- links ----
+document.querySelectorAll("[data-link]").forEach(a => {
+  const u = LINKS[a.dataset.link];
+  if (u) a.href = u; else { a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.style.opacity=.45; a.title="Link coming soon"; }
+});
+const NAMES = [["twitch","Twitch"],["kick","Kick"],["youtube","YouTube"],["x","X"],["instagram","Instagram"]];
+$("#socials").innerHTML = NAMES.map(([k,n]) => `<li>${LINKS[k]
+  ? `<a href="${esc(LINKS[k])}">${n}${ext}</a>`
+  : `<span class="off">${n}<small>Coming soon</small></span>`}</li>`).join("");
+$("#footSocials").innerHTML = NAMES.map(([k,n]) => LINKS[k] ? `<a href="${esc(LINKS[k])}">${n}</a>` : `<span class="off">${n}</span>`).join("");
+$("#yr").textContent = new Date().getFullYear();
+
+// ---- clips ----
+// Resolve asset paths from the hero image so script-added images also load in previews that rewrite URLs.
+const BASE = ($(".hero .bg")?.src || "").replace(/assets\/hero-arrows\.jpg.*$/, "");
+const asset = p => BASE + p;
+const playIco = '<span class="play"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 2.5l9 5.5-9 5.5z"/></svg></span>';
+// Embeds need a real web domain (Twitch checks the page's host); elsewhere the card links out instead.
+const canEmbed = /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname);
+const clipUrl = e => !e ? VODS : e.type === "youtube" ? "https://www.youtube.com/watch?v=" + encodeURIComponent(e.id) : "https://clips.twitch.tv/" + encodeURIComponent(e.id);
+const embedSrc = e => e.type === "youtube"
+  ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(e.id) + "?autoplay=1&rel=0"
+  : "https://clips.twitch.tv/embed?clip=" + encodeURIComponent(e.id) + "&parent=" + encodeURIComponent(location.hostname) + "&autoplay=true";
+$("#clips").innerHTML = CLIPS.map((c,i) => `<div class="clip" data-i="${i}">
+  <a class="th" href="${esc(clipUrl(c.embed))}" aria-label="Play: ${esc(c.title)}"><img src="${asset(c.img)}" alt="" loading="lazy">
+    <span class="meta"><span class="glabel">${esc(c.label)}</span><b>${esc(c.title)}</b></span>${playIco}</a>
+  <p class="cap">${esc(c.cap)}</p></div>`).join("");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, hover = matchMedia("(hover: hover)").matches;
+document.querySelectorAll(".clip").forEach(card => {
+  const c = CLIPS[card.dataset.i], th = card.querySelector(".th");
+  th.addEventListener("click", e => {
+    if (!c.embed || !canEmbed) return; // follow the link
+    e.preventDefault();
+    th.querySelector("video")?.remove();
+    th.insertAdjacentHTML("beforeend", `<iframe src="${esc(embedSrc(c.embed))}" title="${esc(c.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`);
+  });
+  if (c.preview && hover && !reduce) {
+    card.addEventListener("mouseenter", () => {
+      if (th.querySelector("iframe,video")) return;
+      th.insertAdjacentHTML("afterbegin", `<video src="${esc(c.preview)}" muted loop playsinline autoplay preload="none"></video>`);
+    });
+    card.addEventListener("mouseleave", () => th.querySelector("video")?.remove());
+  }
+});
+
+// ---- "Watch more" button: an arrow arcs in, the button shatters on impact, the arrow falls, then the link opens ----
+const more = $(".cliplay .more");
+// A <button>, not a link: viewers that open links on click would skip the animation. The link opens once, at the end.
+let busy = false;
+const go = () => { const a = document.createElement("a"); a.href = more.dataset.url; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); };
+more.addEventListener("click", e => {
+  if (reduce) { go(); return; }
+  e.preventDefault();
+  if (busy) return; busy = true;
+  const r = more.getBoundingClientRect(), W = r.width, H = r.height;
+  const P = {x: W * 0.64, y: H / 2};                        // impact point
+  const layer = document.createElement("div");
+  layer.className = "shatter"; layer.setAttribute("aria-hidden", "true");
+  Object.assign(layer.style, {left: r.left + "px", top: r.top + "px", width: W + "px", height: H + "px"});
+  document.body.appendChild(layer);
+  const AL = 120;                                           // arrow length; its tip is the rotation origin
+  layer.innerHTML = `<svg class="arw" viewBox="0 0 120 18" style="width:${AL}px;height:18px;left:0;top:0;transform-origin:${AL}px 9px">
+    <path d="M14 9h92" stroke="#e9efea" stroke-width="2.2"/><path d="M120 9l-15-6.5v13z" fill="#e9efea"/>
+    <path d="M22 9L4 1h10l12 8-12 8H4z" fill="#2ebd79"/><path d="M34 9L18 2h8l12 7-12 7h-8z" fill="#3fd38c" opacity=".8"/></svg>`;
+  const arw = layer.querySelector(".arw");
+  const at = (x, y, deg) => `translate(${(x - AL).toFixed(1)}px,${(y - 9).toFixed(1)}px) rotate(${deg.toFixed(1)}deg)`;
+  // Arc: a quadratic curve from low on the left, up over the top, down into the button
+  const D = Math.min(r.left + P.x + 40, 560);
+  const S0 = {x: P.x - D, y: P.y + 40}, C = {x: P.x - D * .45, y: P.y - Math.min(250, r.top + 40)}, E = {x: P.x + 10, y: P.y};
+  const N = 30, frames = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, u = 1 - t;
+    const x = u*u*S0.x + 2*u*t*C.x + t*t*E.x, y = u*u*S0.y + 2*u*t*C.y + t*t*E.y;
+    const dx = 2*u*(C.x - S0.x) + 2*t*(E.x - C.x), dy = 2*u*(C.y - S0.y) + 2*t*(E.y - C.y);
+    frames.push({transform: at(x, y, Math.atan2(dy, dx) * 180 / Math.PI), opacity: t < .08 ? t / .08 : 1});
+  }
+  const endDeg = Math.atan2(2*(E.y - C.y), 2*(E.x - C.x)) * 180 / Math.PI;
+  const fly = arw.animate(frames, {duration:1200, easing:"linear", fill:"forwards"});
+  fly.onfinish = () => {
+    // Shatter geometry: corners + random edge points, sorted around the impact point
+    const pts = [[0,0],[W,0],[W,H],[0,H]], per = 2 * (W + H);
+    for (let i = 0; i < 12; i++) {
+      let d = (i + .2 + Math.random() * .6) / 12 * per;
+      pts.push(d < W ? [d,0] : (d -= W) < H ? [W,d] : (d -= H) < W ? [W - d,H] : [0,H - (d - W)]);
+    }
+    pts.sort((a,b) => Math.atan2(a[1]-P.y, a[0]-P.x) - Math.atan2(b[1]-P.y, b[0]-P.x));
+    const lerp = (a, t) => [P.x + (a[0]-P.x)*t, P.y + (a[1]-P.y)*t];
+    const polys = [];
+    pts.forEach((A, i) => {
+      const B = pts[(i + 1) % pts.length], t = .3 + Math.random() * .3, A2 = lerp(A, t), B2 = lerp(B, t);
+      polys.push([[P.x,P.y], A2, B2], [A2, A, B, B2]);
+    });
+    // Impact flash
+    layer.insertAdjacentHTML("beforeend", `<svg class="flash" style="width:1px;height:1px;left:${P.x}px;top:${P.y}px"><circle r="8" fill="none" stroke="#3fd38c" stroke-width="2.5"/></svg>`);
+    layer.querySelector(".flash").animate([{transform:"scale(1)", opacity:1},{transform:"scale(7)", opacity:0}], {duration:500, easing:"ease-out", fill:"forwards"});
+    // Burst: replace the button with pieces of itself
+    more.style.visibility = "hidden";
+    polys.forEach(poly => {
+      const c = more.cloneNode(true);
+      c.removeAttribute("data-url"); c.disabled = true; c.style.visibility = "visible";
+      Object.assign(c.style, {position:"absolute", left:"0", top:"0", margin:"0", width:W + "px", height:H + "px", background:"#16231d", borderColor:"#2ebd79", color:"#e9efea",
+        clipPath:`polygon(${poly.map(p => p[0].toFixed(1) + "px " + p[1].toFixed(1) + "px").join(",")})`});
+      const cx = poly.reduce((s,p) => s + p[0], 0) / poly.length, cy = poly.reduce((s,p) => s + p[1], 0) / poly.length;
+      let dx = cx - P.x, dy = cy - P.y; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      const f = 60 + Math.random() * 110 + (poly.length === 4 ? 60 : 0), rot = (Math.random() * 2 - 1) * 320;
+      c.style.transformOrigin = `${cx}px ${cy}px`;
+      layer.insertBefore(c, arw);
+      c.animate([
+        {transform:"translate(0,0) rotate(0)", opacity:1},
+        {transform:`translate(${dx*f*.55}px,${dy*f*.45 - 25}px) rotate(${rot*.4}deg)`, opacity:1, offset:.35},
+        {transform:`translate(${dx*f}px,${dy*f*.6 + 170}px) rotate(${rot}deg)`, opacity:0}],
+        {duration:1500 + Math.random() * 500, easing:"cubic-bezier(.25,.6,.45,1)", fill:"forwards"});
+    });
+    // The arrow loses its target and drops, tipping nose-down
+    arw.animate([
+      {transform: at(E.x, E.y, endDeg), opacity:1},
+      {transform: at(E.x + 18, E.y + 30, endDeg + 25), opacity:1, offset:.3},
+      {transform: at(E.x + 40, E.y + 200, endDeg + 80), opacity:0}],
+      {duration:1400, easing:"cubic-bezier(.45,0,.85,.6)", fill:"forwards"});
+    setTimeout(() => { go(); setTimeout(reset, 400); }, 1900);
+  };
+  const reset = () => { layer.remove(); more.style.visibility = ""; busy = false; };
+});
+addEventListener("pageshow", () => { more.style.visibility = ""; document.querySelectorAll(".shatter").forEach(n => n.remove()); busy = false; });
+
+// ---- merch & deliverables ----
+$("#merch").innerHTML = MERCH.map(m => `<div class="prod"><div class="ph"><img src="${asset(m.img)}" alt="${esc(m.name)}" loading="lazy"><span class="tag">Coming soon</span></div><b>${esc(m.name)}</b><small>${esc(m.sub)}</small></div>`).join("");
+$("#deliv").innerHTML = DELIV.map(([a,b,c,d]) => `<li><span class="day">${a}</span><span class="what"><b>${b}</b><small>${c}</small></span><span class="when">${d}</span></li>`).join("");
+
+// ---- schedule & timezone ----
+const parts = (date, tz) => {
+  const o = {}; new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",weekday:"short"})
+    .formatToParts(date).forEach(p => o[p.type] = p.value);
+  return o;
+};
+const WD = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+const zoned = (y,m,d,h,mi,tz) => { // wall time in tz -> Date
+  const g = Date.UTC(y,m-1,d,h,mi); const p = parts(new Date(g), tz);
+  const asUtc = Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);
+  return new Date(g - (asUtc - g));
+};
+const SRC = "America/New_York";
+const occurrences = () => { // upcoming (or current) start for each slot
+  const now = Date.now();
+  return SCHEDULE.map(s => {
+    const [h,mi] = s.t.split(":").map(Number);
+    for (let i=-1;i<=8;i++){
+      const p = parts(new Date(now + i*864e5), SRC);
+      if (WD[p.weekday] !== s.d) continue;
+      const start = zoned(+p.year,+p.month,+p.day,h,mi,SRC);
+      if (start.getTime() + s.hrs*36e5 > now) return {...s, start};
+    }
+  });
+};
+const fmt = (d, tz, o) => new Intl.DateTimeFormat("en-US",{timeZone:tz,...o}).format(d);
+const tzSel = $("#tz");
+let local = ""; try { local = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch(e){}
+const list = TZS.slice(); if (local && !list.some(t => t[0]===local)) list.unshift([local, "Your time (" + local.split("/").pop().replace(/_/g," ") + ")"]);
+tzSel.innerHTML = list.map(([v,l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+let saved = null; try { saved = localStorage.getItem("arrowli-tz"); } catch(e){}
+tzSel.value = (saved && list.some(t=>t[0]===saved)) ? saved : (local && list.some(t=>t[0]===local) ? local : SRC);
+
+const render = () => {
+  const tz = tzSel.value, now = Date.now(), occ = occurrences();
+  const next = occ.slice().sort((a,b) => a.start-b.start)[0];
+  const when = d => fmt(d, tz, {weekday:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).replace(/^(\w+) /,"$1, ");
+  $("#sched").innerHTML = occ.map(o => {
+    const et = fmt(o.start, SRC, {hour:"numeric",minute:"2-digit"});
+    return `<li class="${o===next?"next":""}"><span class="day">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][o.d]}</span><span class="what"><b>${esc(o.title)}</b><small>${esc(o.sub)} · ${et} ET</small></span><span class="when">${when(o.start)}</span></li>`;
+  }).join("");
+  const onNow = next.start.getTime() <= now;
+  $("#sdot").className = "dot" + (onNow ? " live" : "");
+  $("#stext").textContent = onNow
+    ? `Scheduled live now · ${next.title} — catch it on Twitch`
+    : `Offline · Next stream ${when(next.start)} · ${next.title}`;
+};
+tzSel.addEventListener("change", () => { try { localStorage.setItem("arrowli-tz", tzSel.value); } catch(e){} render(); });
+render(); setInterval(render, 60000);
+$("#toSched").onclick = () => $("#schedule").scrollIntoView({behavior:"smooth"});
+
+// ---- embers ----
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  $("#embers").innerHTML = Array.from({length:16}, () =>
+    `<i style="left:${(30+Math.random()*68).toFixed(1)}%;top:${(15+Math.random()*80).toFixed(1)}%;animation-duration:${(7+Math.random()*8).toFixed(1)}s;animation-delay:${(-Math.random()*12).toFixed(1)}s"></i>`).join("");
+}
+
+// ---- forms ----
+const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+$("#drop").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = $("#demail").value.trim(), note = $("#dropNote");
+  if (!okEmail(v)) { note.textContent = "Enter a valid email address."; $("#demail").focus(); return; }
+  if (SIGNUP_ENDPOINT) {
+    try { const r = await fetch(SIGNUP_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:v})});
+      if (!r.ok) throw 0; note.textContent = "You're on the list. Watch your inbox for the drop."; e.target.reset(); return;
+    } catch(err) {}
+  }
+  location.href = `mailto:${BIZ}?subject=${encodeURIComponent("Add me to the drop list")}&body=${encodeURIComponent("Please add " + v + " to the ARROWLi drop list.")}`;
+  note.textContent = `Your email app should open with a sign-up note. If it doesn't, email ${BIZ} with "drop list".`;
+});
+$("#biz").addEventListener("submit", e => {
+  e.preventDefault();
+  const g = id => $("#"+id).value.trim(), note = $("#bizNote");
+  if (!g("brand")) { note.textContent = "Add your brand or agency name."; $("#brand").focus(); return; }
+  if (!okEmail(g("bemail"))) { note.textContent = "Add a valid work email."; $("#bemail").focus(); return; }
+  const body = `Brand / agency: ${g("brand")}\nWork email: ${g("bemail")}\nTimeline: ${g("timeline")}\nBudget: ${g("budget")}\nDeliverable: ${g("deliverable")}\n\n${g("details")}`;
+  location.href = `mailto:${BIZ}?subject=${encodeURIComponent("Campaign inquiry — " + g("brand"))}&body=${encodeURIComponent(body)}`;
+  note.textContent = `Your email app should open with this inquiry filled in. If it doesn't, send it to ${BIZ}.`;
+});
+
+// ---- router ----
+const VIEWS = ["home","media-kit","shop","community","contact"];
+const route = () => {
+  const h = location.hash.slice(1); const v = VIEWS.includes(h) ? h : "home";
+  document.querySelectorAll("[data-view]").forEach(s => s.classList.toggle("on", s.dataset.view === v));
+  document.querySelectorAll(".nav a").forEach(a => a.removeAttribute("aria-current"));
+  document.querySelectorAll('.nav a[href="#'+v+'"]').forEach(a => a.setAttribute("aria-current","page"));
+  $("#signupBand").style.display = (v==="home"||v==="shop") ? "" : "none";
+  document.title = v==="home" ? "ARROWLi" : "ARROWLi · " + {"media-kit":"Media Kit",shop:"Shop",community:"Community",contact:"Contact"}[v];
+  window.scrollTo(0,0);
+};
+addEventListener("hashchange", route); route();
+}
+</script>
+</body>
+</html>
